@@ -1,0 +1,34 @@
+<!--Partie php-->
+
+<?php
+header("Content-Type: application/json");
+
+// Connexion a la base
+$pdo = new PDO("mysql:host=localhost;dbname=pharmacie", "root", "");
+
+// Calcul du nombre de ventes
+$stmt = $pdo->query("SELECT COUNT(*) as total_ventes, SUM(quantite * prix_unitaire) as montant_total FROM ventes");
+$result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+// Reponse JSON
+echo json_encode($result);
+?>
+
+<!--partie html-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="montants/ventes1.js">
+    <title>ventes</title>
+</head>
+<body>
+    <p>Nombre de ventes : <span id="nbVentes"></span></p>
+    <p>Montant total : <span id="montantTotal"></span></p>
+</body>
+</html>
+
+
+
